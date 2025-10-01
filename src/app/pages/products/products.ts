@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
+import { Product } from "../../service/products";
+import { Products } from "../../service/products";
 
 @Component({
-  selector: 'app-products',
-  imports: [],
-  templateUrl: './products.html',
-  styleUrl: './products.css'
+    selector: 'app-products',
+    imports: [],
+    templateUrl: './products.html',
+    styleUrl: './products.css'
 })
-export class Products {
 
+export class Productos {
+    productos : Product[] = [];
+    constructor(private product:Products){
+        this.productos = this.product.getProducts();
+    }
 }
+
